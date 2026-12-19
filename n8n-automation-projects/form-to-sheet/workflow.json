@@ -1,0 +1,183 @@
+{
+  "name": "Form To Sheet",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/lead-form",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9f1cc7e4-f15d-4247-bc6f-6fe7bd018532",
+      "name": "Receive Form Submission",
+      "webhookId": "8915f243-deb1-4fc0-bf1a-2c5f7b366e82"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1fQ0utwPyB3yi09uMFVJQ849lfsMQXLi_57pb_-8eON4",
+          "mode": "list",
+          "cachedResultName": "Lead Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fQ0utwPyB3yi09uMFVJQ849lfsMQXLi_57pb_-8eON4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fQ0utwPyB3yi09uMFVJQ849lfsMQXLi_57pb_-8eON4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.body.name }}",
+            "Email": "={{ $json.body.email }}",
+            "Message": "={{ $json.body.message }}",
+            "Date": "={{ $now.format('yyyy-MM-dd HH:MM') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "76391ded-b615-44d4-b3d6-79f2a8d54b55",
+      "name": "Save Lead to Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ym8VxScSlwt43Us1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_CHAT_ID",
+        "text": "=New Lead Created : \nNew lead: {{ $('Receive Form Submission').item.json.body.name }} Email: {{ $('Receive Form Submission').item.json.body.email }} Message: {{ $('Receive Form Submission').item.json.body.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "d778c42a-33e2-42f8-ab7f-651bd6f6c545",
+      "name": "Alert New Lead",
+      "webhookId": "bc39b678-9305-452c-b764-d283500c3c19",
+      "retryOnFail": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "LhFBhzq05HJ2OxUO",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Receive Form Submission": {
+      "main": [
+        [
+          {
+            "node": "Save Lead to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Lead to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Alert New Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert New Lead": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "rOPaVy3l1AgkQOXf",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "3d5bbfbd-992c-47bd-8d6e-a7e0917d9f57",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "619211b769961f7476b618302c3f4189123cbb2cb3d63c0e71c1f0532e2d8e99"
+  },
+  "nodeGroups": [],
+  "id": "wgcPbMIqe4rLBt3e",
+  "tags": []
+}

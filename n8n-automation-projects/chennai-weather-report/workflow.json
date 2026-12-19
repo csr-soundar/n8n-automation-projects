@@ -1,0 +1,140 @@
+{
+  "name": "Chennai Weather Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "19a63136-5011-4896-83d5-1bb5fa0cf5f8",
+      "name": "Every Day 7AM"
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=13.08&longitude=80.27&current_weather=true",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "57f3fde5-84e8-434a-98a0-f3685660b1bc",
+      "name": "Fetch Chennai Weather"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4388cbdf-80b5-4b1e-b4ad-60ec32d89cf9",
+              "name": "message",
+              "value": "=Chennai now: {{ $json.current_weather.temperature }}°C, wind {{ $json.current_weather.windspeed }} km/h",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "cfac1597-c4a4-4111-a3fb-5f2c38717cfb",
+      "name": "Build Message"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_CHAT_ID",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "6db148df-45e9-467d-9f45-b898a2388329",
+      "name": "Send to Telegram",
+      "webhookId": "0d163149-a11a-4ef7-917a-d42437eea9a9",
+      "retryOnFail": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "LhFBhzq05HJ2OxUO",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every Day 7AM": {
+      "main": [
+        [
+          {
+            "node": "Fetch Chennai Weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Chennai Weather": {
+      "main": [
+        [
+          {
+            "node": "Build Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Message": {
+      "main": [
+        [
+          {
+            "node": "Send to Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "rOPaVy3l1AgkQOXf"
+  },
+  "versionId": "57d70998-d382-4304-9985-bb9ea61ac645",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "619211b769961f7476b618302c3f4189123cbb2cb3d63c0e71c1f0532e2d8e99"
+  },
+  "nodeGroups": [],
+  "id": "7GpkkMsZWH4GpPmX",
+  "tags": []
+}

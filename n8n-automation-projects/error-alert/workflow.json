@@ -1,0 +1,67 @@
+{
+  "name": "Error Alert",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "90fc92d7-9b55-4e77-95ea-a8868f16a143",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_CHAT_ID",
+        "text": "=Workflow failed: {{ $json.workflow.name }}\nNode: {{ $json.execution.lastNodeExecuted }}\nError: {{ $json.execution.error.message }}\nTime: {{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "818baa3b-3ea6-4040-9dfa-27166a492385",
+      "name": "Notify Failure",
+      "webhookId": "fff9b4c2-4cd6-4497-8bc9-94656eb6e42d",
+      "credentials": {
+        "telegramApi": {
+          "id": "LhFBhzq05HJ2OxUO",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Notify Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "62c03d21-d68c-4cd5-b893-082283518fd4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "619211b769961f7476b618302c3f4189123cbb2cb3d63c0e71c1f0532e2d8e99"
+  },
+  "nodeGroups": [],
+  "id": "rOPaVy3l1AgkQOXf",
+  "tags": []
+}
